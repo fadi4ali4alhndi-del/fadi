@@ -1,0 +1,103 @@
+/*
+ * أنماط Glassmorphism والنيون المخصصة
+ * لتحقيق المظهر المستقبلي الفاخر مع الحركات
+ */
+
+/* 🌌 خلفية الجسم المتحركة (لمسة خيال علمي هادئة) */
+body {
+    background-color: #0A0A1F;
+    /* خلفية متدرجة خفيفة جداً لتحريك العين */
+    background-image: radial-gradient(circle at 10% 20%, rgba(79, 70, 229, 0.05) 0%, transparent 80%),
+                      radial-gradient(circle at 90% 80%, rgba(236, 72, 153, 0.05) 0%, transparent 80%);
+    background-size: 200% 200%;
+    animation: background-move 120s linear infinite alternate; /* حركة بطيئة جداً */
+}
+
+@keyframes background-move {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 100% 100%; }
+}
+
+
+/* 🥂 تأثير Glass-Card العام */
+.glass-card {
+    /* تأثير الضبابية (Glassmorphism) */
+    background: rgba(10, 10, 31, 0.4); /* خلفية داكنة شفافة */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 20px;
+    border: 1px solid rgba(79, 70, 229, 0.2); /* حدود نيون خفيفة */
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37); /* ظل ثلاثي الأبعاد */
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); /* انتقال سلس وممتع */
+    position: relative;
+    overflow: hidden; /* لحصر تأثيرات النيون الداخلية */
+}
+
+.glass-card:hover {
+    border: 1px solid rgba(236, 72, 153, 0.4);
+    box-shadow: 0 0 25px rgba(79, 70, 229, 0.6); /* إضاءة داخلية أقوى */
+    transform: translateY(-3px); /* حركة خفيفة للأعلى */
+}
+
+/* 🌟 تأثير لمعان عند المرور (Glow on Hover) */
+.glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at top left, rgba(236, 72, 153, 0.1), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.5s;
+    pointer-events: none;
+}
+
+.glass-card:hover::before {
+    opacity: 1;
+}
+
+/* 💫 بطاقات أصغر داخلية (المهام) */
+.glass-card-sm {
+    background: rgba(255, 255, 255, 0.05); /* خلفية أفتح قليلاً للطبقات الداخلية */
+    backdrop-filter: blur(5px);
+    border-radius: 12px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* انتقال أسرع للمهام */
+    border: 1px solid transparent;
+}
+
+.glass-card-sm:hover {
+    background: rgba(79, 70, 229, 0.1); /* تأثير تظليل نيون خفيف */
+    border: 1px solid rgba(79, 70, 229, 0.5);
+    box-shadow: 0 0 8px rgba(79, 70, 229, 0.4);
+    transform: scale(1.01);
+}
+
+/* 🖱️ تأثيرات الضغط/التفاعل */
+button:active {
+    transform: scale(0.98);
+    opacity: 0.9;
+    transition: transform 0.1s, opacity 0.1s;
+}
+
+/* 🖋️ أنماط النص النيوني الفاخر */
+.text-neon-glow {
+    text-shadow: 0 0 5px #4F46E5, 0 0 10px #4F46E5;
+}
+
+/* تصحيح النمط لحقل التاريخ الافتراضي في المتصفحات */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1); /* لجعل أيقونة التقويم بيضاء في الوضع الداكن */
+    opacity: 0.7;
+    cursor: pointer;
+}
+
+/* تحسينات لشبكة التقويم */
+#calendar-grid .day-cell {
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+
+#calendar-grid .day-cell.ring-4 {
+     box-shadow: 0 0 10px rgba(79, 70, 229, 0.8);
+     border-color: #4F46E5;
+}
